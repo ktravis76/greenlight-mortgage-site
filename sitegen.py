@@ -405,20 +405,21 @@ def disclosure(text="Estimate only. Subject to credit approval and underwriting.
     return f'<p class="disclose">{esc(text)}</p>'
 
 
-# ⚠️ PLACEHOLDER — COMPLIANCE MUST SUPPLY THE EXACT WORDING BEFORE LAUNCH.
-# Texas Finance Code requires a specific SML complaint/recovery-fund notice, and the
-# statutory text includes the department's current mailing address and toll-free number.
-# We are not inventing either one. Greenlight's compliance contact provides the verbatim
-# block; paste it here and rebuild. Until then the page links to the department directly,
-# which is accurate but is NOT the full required notice.
+# Texas SML consumer complaint notice for websites (7 TAC §56.200(c) / §57.200(c)).
+# The wording is the form the department prescribes and posts at sml.texas.gov, last
+# updated Dec 6, 2024. It is copied word for word. Do not edit it.
+#   Mortgage company form: sml.texas.gov/download/mortgage-company-complaint-recovery-fund-notice/
+#   Mortgage banker form:  sml.texas.gov/download/mortgage-banker-complaint-recovery-fund-notice/
+# The two forms differ by one word. COMPLIANCE CONFIRMS WHICH ONE APPLIES: how NEXA is
+# licensed in Texas decides it. Set the word here and rebuild.
+TX_SML_LICENSEE = "MORTGAGE COMPANY"   # or "MORTGAGE BANKER"
 TX_SML_NOTICE = (
-    "Texas Department of Savings and Mortgage Lending: consumers wishing to file a complaint "
-    "against a mortgage broker should follow the complaint process published by the department "
-    'at <a href="https://www.sml.texas.gov">sml.texas.gov</a>, where complaint forms and '
-    "instructions are available. "
-    '<em class="todo">[Compliance: replace with the verbatim statutory SML complaint and '
-    "Recovery Fund notice, including the department's current address and toll-free number, "
-    "before launch.]</em>"
+    "TEXAS RESIDENTS: CONSUMERS WISHING TO FILE A COMPLAINT AGAINST A "
+    f"{TX_SML_LICENSEE} OR RESIDENTIAL MORTGAGE LOAN ORIGINATOR LICENSED IN TEXAS SHOULD SEND "
+    "A COMPLETED COMPLAINT FORM TO THE DEPARTMENT OF SAVINGS AND MORTGAGE LENDING (SML): "
+    "2601 N. LAMAR BLVD., SUITE 201, AUSTIN, TEXAS 78705; TEL: 1-877-276-5550. INFORMATION AND "
+    "FORMS ARE AVAILABLE ON SML'S WEBSITE: "
+    '<a href="https://www.sml.texas.gov">SML.TEXAS.GOV</a>.'
 )
 
 def lic_num(num):
