@@ -311,6 +311,12 @@ header .btn.sm:hover{--bg:#2ad57c;--bd:#2ad57c}
 .drawer .phone.big{font-size:22px;margin-top:18px;display:flex;justify-content:center;
   color:#fff;border-bottom:0}
 
+/* The phone number sits beside its icon again, which takes about 28px more room.
+   Close up the header spacing on laptop-width screens so Apply Online keeps its margin. */
+@media(min-width:1181px) and (max-width:1320px){
+  .nav{gap:22px}
+  .navcta{gap:12px;margin-left:8px}
+}
 @media(max-width:1180px){
   nav.links{display:none}
   .burger{display:flex}
