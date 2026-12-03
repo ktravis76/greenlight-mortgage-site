@@ -72,7 +72,7 @@ function route(a){
 var SB='https://athovwknbwbbqworsbrm.supabase.co';
 var SBK='sb_publishable_2ajY5o6EJyVEiNpWD_HL0Q_3HLzxmXr';
 function track(ev,params){try{
- fetch(SB+'/rest/v1/analytics_events',{method:'POST',
+ fetch('https://office.glmtg.com/api/event',{method:'POST',
   headers:{apikey:SBK,Authorization:'Bearer '+SBK,'Content-Type':'application/json',Prefer:'return=minimal'},
   body:JSON.stringify({event:ev,params:params})}).catch(function(){});
 }catch(e){}}
