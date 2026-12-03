@@ -13,11 +13,12 @@ window.GLM = {
   SUPABASE_URL: 'https://athovwknbwbbqworsbrm.supabase.co',
   SUPABASE_KEY: 'sb_publishable_2ajY5o6EJyVEiNpWD_HL0Q_3HLzxmXr',
 
-  // Every lead goes through this function rather than straight to PostgREST.
-  // It stamps consent IP, user agent and timestamp from the request — values a
-  // browser cannot be trusted to report about itself — and forwards to
-  // GoHighLevel/Konnectd. See supabase/functions/submit-lead/.
-  LEAD_ENDPOINT: 'https://athovwknbwbbqworsbrm.functions.supabase.co/submit-lead',
+  // Every lead goes to the form intake on the Greenlight droplet (DigitalOcean,
+  // glmtg-forms.service, /opt/greenlight/forms) rather than to Supabase. It stamps
+  // consent IP, user agent and timestamp from the request — values a browser
+  // cannot be trusted to report about itself — saves the submission, and hands
+  // borrower forms to the KT lead catcher, which puts them in GoHighLevel.
+  LEAD_ENDPOINT: 'https://office.glmtg.com/api/submit-lead',
 
   // GoHighLevel / Konnectd location. Used server-side; here for reference only.
   GHL_LOCATION: 'LRAzmr7bQKMMlXiYfvi6',
