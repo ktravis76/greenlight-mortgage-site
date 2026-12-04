@@ -253,6 +253,17 @@ python3 -m http.server 8787            # preview at http://127.0.0.1:8787
 `sitegen.py` is named that, not `site.py`, because Python imports a stdlib module called
 `site` at startup and a local `site.py` would be silently shadowed by it.
 
+### Social thumbnails
+
+Every page has its own share image at `assets/og/<path>.jpg` (`/` is `home.jpg`), 3840x2016,
+under 600 KB. `sitegen.og_image()` writes the `og:image` and `twitter:image` tags and appends
+a short content hash, because `/assets` is cached for a year: replace an image and its URL
+changes with it. A page with no image of its own falls back to `assets/og/default.jpg`.
+
+The images are rendered outside this repo by the Greenlight thumbnail kit (HTML cards
+screenshotted at 3.2x). A new page or blog post needs a card added there, then its JPEG
+dropped into `assets/og/` at the matching path.
+
 ### The checks are not advisory
 
 ```bash

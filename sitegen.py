@@ -12,7 +12,9 @@ the license list drifting apart. Change it once, rebuild, it is right everywhere
 Nothing in this file is a fact we invented. Names, numbers, licenses and addresses
 come from MIGRATION-MAP.md and the verified-facts block in START-HERE.md.
 """
+import hashlib
 import html
+import os
 import re
 
 # ---------------------------------------------------------------- verified facts
@@ -95,6 +97,24 @@ APPLY = "/apply"
 LOS_APPLY = "https://greenlight.my1003app.com/233918/register"
 
 ORIGIN = "https://www.glmtg.com"
+
+# Social thumbnails. Every page has its own 3840x2016 image at assets/og/<path>.jpg
+# ("/" is home.jpg); anything without one falls back to assets/og/default.jpg.
+# /assets is cached for a year, so the URL carries a short content hash: change the
+# image and every platform sees a new address and fetches it again.
+OG_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "assets", "og")
+OG_W, OG_H = 3840, 2016
+
+
+def og_image(path):
+    """Absolute URL of the thumbnail for a site path ('/loans/va')."""
+    slug = "home" if path == "/" else path.strip("/")
+    f = os.path.join(OG_DIR, slug + ".jpg")
+    if not os.path.exists(f):
+        slug, f = "default", os.path.join(OG_DIR, "default.jpg")
+    with open(f, "rb") as fh:
+        v = hashlib.sha1(fh.read()).hexdigest()[:10]
+    return f"{ORIGIN}/assets/og/{slug}.jpg?v={v}"
 
 # Local intent targets. Towns are real places we serve; districts came from KT directly.
 TOWNS     = ["Longview", "Gilmer", "Kilgore", "Hallsville",
@@ -687,8 +707,14 @@ _PAGE = """<!DOCTYPE html>
 <meta property="og:description" content="{{desc}}">
 <meta property="og:type" content="website">
 <meta property="og:url" content="{{canonical}}">
-<meta property="og:image" content="{{origin}}/assets/from-old-site/logo-header.png">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="{{ogimage}}">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="{{ogw}}">
+<meta property="og:image:height" content="{{ogh}}">
+<meta property="og:image:alt" content="{{ogalt}}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="{{ogimage}}">
+<meta name="twitter:image:alt" content="{{ogalt}}">
 {{robots}}
 <link rel="preconnect" href="https://athovwknbwbbqworsbrm.supabase.co">
 <script>document.documentElement.className+=" js"</script>
@@ -745,6 +771,10 @@ def page(path, title, desc, body, *, trail=None, faqs=None, extra_schema=None,
         _PAGE,
         title=esc(title),
         ogtitle=esc(title.split(" | ")[0]),
+        ogimage=og_image(path),
+        ogw=OG_W,
+        ogh=OG_H,
+        ogalt=esc(title.split(" | ")[0]) + " | Greenlight Mortgage, Longview, Texas",
         desc=esc(desc),
         canonical=canonical,
         origin=ORIGIN,
